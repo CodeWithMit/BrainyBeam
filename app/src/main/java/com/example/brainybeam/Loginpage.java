@@ -92,12 +92,6 @@ public class Loginpage extends AppCompatActivity {
 
             }
             db.close();
-//            Toast.makeText(Loginpage.this, "Login Successful", Toast.LENGTH_SHORT).show();
-//            Intent intent = new Intent(Loginpage.this, MainActivity.class);
-//            Snackbar.make(v, "Login Successful", Snackbar.LENGTH_SHORT).setAction("Home", view -> {
-//
-//                startActivity(intent);
-//            }).show();
         });
 
 
