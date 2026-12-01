@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
                 .alpha(1f)
                 .scaleX(20f)
                 .scaleY(20f)
-                .setDuration(1000)
+                .setDuration(500)
                 .withEndAction(new Runnable() {
                     @Override
                     public void run() {
@@ -43,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
                                 .alpha(1f)
                                 .scaleX(1f)
                                 .scaleY(1f)
-                                .setDuration(1000)
+                                .setDuration(500)
                                 .start();
                     }
                 })
@@ -51,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
         tvAppName.animate()
                 .alpha(1f)
                 .translationY(0f)
-                .setDuration(1000)
+                .setDuration(500)
                 .setStartDelay(300)
                 .setInterpolator(new DecelerateInterpolator())
                 .start();
@@ -67,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
             }
             startActivity(intent);
             finish();
-        }, 3000);
+        }, 1500);
     }
 
 }
