@@ -61,37 +61,36 @@ public class Loginpage extends AppCompatActivity {
                 etLoginPassword.setError("Please enter your password");
                 etLoginPassword.requestFocus();
                 return;
-            }
+            }else{
+                String sql = "SELECT * FROM " + ConstantName.TABLE_NAME + " WHERE " +
+                        ConstantName.COLUMN_EMAIL + " = ? AND " +
+                        ConstantName.COLUMN_PASSWORD + " = ? LIMIT 1";
+                String[] args = {email, password};
+                try (Cursor cursor = db.rawQuery(sql, args)) {
+                    if (cursor.getCount() > 0) {
+                        if (cursor.moveToFirst()) {
+                            int Cid = cursor.getInt(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_ID));
+                            String Cname = cursor.getString(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_NAME));
+                            String Cemail = cursor.getString(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_EMAIL));
+                            String Ccontact = cursor.getString(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_CONTACT));
 
-            String sql = "SELECT * FROM " + ConstantName.TABLE_NAME + " WHERE (" +
-                    ConstantName.COLUMN_EMAIL + " = ? OR " +
-                    ConstantName.COLUMN_CONTACT + " = ? ) AND " +
-                    ConstantName.COLUMN_PASSWORD + " = ? LIMIT 1";
-            String[] args = {email, email, password};
-            try (Cursor cursor = db.rawQuery(sql, args)) {
-                if (cursor.getCount() > 0) {
-                    if (cursor.moveToFirst()) {
-                        int Cid = cursor.getInt(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_ID));
-                        String Cname = cursor.getString(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_NAME));
-                        String Cemail = cursor.getString(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_EMAIL));
-                        String Ccontact = cursor.getString(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_CONTACT));
-
-                        editor.putInt(ConstantName.COLUMN_ID, Cid);
-                        editor.putString(ConstantName.COLUMN_NAME, Cname);
-                        editor.putString(ConstantName.COLUMN_EMAIL, Cemail);
-                        editor.putString(ConstantName.COLUMN_CONTACT, Ccontact);
-                        editor.apply();
-                        Intent intent = new Intent(Loginpage.this, MainActivity.class);
-                        startActivity(intent);
+                            editor.putInt(ConstantName.COLUMN_ID, Cid);
+                            editor.putString(ConstantName.COLUMN_NAME, Cname);
+                            editor.putString(ConstantName.COLUMN_EMAIL, Cemail);
+                            editor.putString(ConstantName.COLUMN_CONTACT, Ccontact);
+                            editor.apply();
+                            Intent intent = new Intent(Loginpage.this, MainActivity.class);
+                            startActivity(intent);
+                        }
+                    } else {
+                        etLoginEmail.setError("Invalid email or password");
+                        etLoginEmail.requestFocus();
+                        return;
                     }
-                } else {
-                    etLoginEmail.setError("Invalid email or password");
-                    etLoginEmail.requestFocus();
-                    return;
-                }
 
+                }
+                db.close();
             }
-            db.close();
         });
 
 
