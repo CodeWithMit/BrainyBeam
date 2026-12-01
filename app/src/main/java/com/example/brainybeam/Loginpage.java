@@ -79,7 +79,7 @@ public class Loginpage extends AppCompatActivity {
                             editor.putString(ConstantName.COLUMN_EMAIL, Cemail);
                             editor.putString(ConstantName.COLUMN_CONTACT, Ccontact);
                             editor.apply();
-                            Intent intent = new Intent(Loginpage.this, MainActivity.class);
+                            Intent intent = new Intent(Loginpage.this, DashBoardPage.class);
                             startActivity(intent);
                         }
                     } else {

@@ -11,19 +11,19 @@
     android:padding="15dp">
 
     <TextView
-        android:id="@+id/textView"
+        android:id="@+id/tvWelcome"
         style="@style/TextviewTitle"
         android:text="@string/welcome_user" />
 
     <Button
-        android:id="@+id/button"
+        android:id="@+id/btnDeleteProfile"
         style="@style/AuthButton"
         app:backgroundTint="@null"
         android:text="@string/delete_profile"
         android:layout_marginTop="10dp"/>
 
     <Button
-        android:id="@+id/button2"
+        android:id="@+id/btnLogOut"
         style="@style/AuthButton"
         app:backgroundTint="@null"
         android:text="@string/logout"
@@ -31,21 +31,21 @@
         />
 
     <Button
-        android:id="@+id/button3"
+        android:id="@+id/btnProfile"
         style="@style/AuthButton"
         app:backgroundTint="@null"
         android:text="@string/profile"
         android:layout_marginTop="10dp"/>
 
     <Button
-        android:id="@+id/button4"
+        android:id="@+id/btnCategory"
         style="@style/AuthButton"
         app:backgroundTint="@null"
         android:text="@string/category"
         android:layout_marginTop="10dp"/>
 
     <Button
-        android:id="@+id/button5"
+        android:id="@+id/btnWhishlist"
         style="@style/AuthButton"
         app:backgroundTint="@null"
         android:text="@string/whishlist"

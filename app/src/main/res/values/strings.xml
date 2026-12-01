@@ -18,7 +18,7 @@
     <string name="btnlogout">Logout</string>
     <string name="welcome_user">Welcome User</string>
     <string name="delete_profile">Delete Profile</string>
-    <string name="logout">Logout</string>
+    <string name="logout">LogOut</string>
     <string name="profile">Profile</string>
     <string name="category">Category</string>
     <string name="whishlist">Whishlist</string>
