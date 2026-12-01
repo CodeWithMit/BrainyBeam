@@ -2,11 +2,12 @@ package com.example.brainybeam;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.view.View;
-import android.widget.Button;
+import android.os.Looper;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -14,44 +15,60 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-public class MainActivity extends AppCompatActivity {
-    TextView textView;
-    SharedPreferences sharedPreferences;
+import androidx.interpolator.view.animation.FastOutLinearInInterpolator;
 
-    Button btnLogout, MainbtnForgotPassword;
+public class MainActivity extends AppCompatActivity {
+
+    private ImageView ivLogo;
+    private TextView tvAppName;
+    private  int DurationLogo=1200,DurationText=1000;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        btnLogout=findViewById(R.id.btnLogout);
-        sharedPreferences=getSharedPreferences(ConstantName.SHARED_PREF_NAME, MODE_PRIVATE);
-        String name=sharedPreferences.getString(ConstantName.COLUMN_NAME, "");
-        String email=sharedPreferences.getString(ConstantName.COLUMN_EMAIL, "");
-        String contact=sharedPreferences.getString(ConstantName.COLUMN_CONTACT, "");
-        String password=sharedPreferences.getString(ConstantName.COLUMN_PASSWORD, "");
-        if(name.isEmpty()){
-            startActivity(new Intent(this, Loginpage.class));
-            finish();
-        }
-        textView=findViewById(R.id.main_page_name);
-        textView.setText(String.format("Welcome %s\n%s\n%s\n%s", name, email, contact, password));
 
-//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-//            Handler.createAsync(getMainLooper()).postDelayed(() -> {
-//                startActivity(new Intent(this, Loginpage.class));
-//                finish();
-//            }, 1000);
-//        }
-        btnLogout.setOnClickListener(v -> {
-            sharedPreferences.edit().clear().apply();
-            startActivity(new Intent(this, Loginpage.class));
+        ivLogo = findViewById(R.id.ivLogo);
+        tvAppName = findViewById(R.id.tvAppName);
+
+        ivLogo.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(DurationLogo)
+                .setInterpolator(new FastOutLinearInInterpolator())
+                .start();
+
+        tvAppName.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(DurationText)
+                .setStartDelay(300)
+                .setInterpolator(new DecelerateInterpolator())
+                .start();
+
+
+        // Delay navigation until splash screen animation finishes
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            SharedPreferences sharedPreferences = getSharedPreferences(ConstantName.SHARED_PREF_NAME, MODE_PRIVATE);
+            String name = sharedPreferences.getString(ConstantName.COLUMN_NAME, "");
+
+            Intent intent;
+            if (name.isEmpty()) {
+                intent = new Intent(MainActivity.this, Loginpage.class);
+            } else {
+                intent = new Intent(MainActivity.this, DashBoardPage.class);
+            }
+            startActivity(intent);
             finish();
-        });
+        }, 2200);
     }
+
 }

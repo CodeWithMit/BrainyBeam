@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".DashBoardPage"
+    android:padding="15dp">
+
+    <TextView
+        android:id="@+id/textView"
+        style="@style/TextviewTitle"
+        android:text="@string/welcome_user" />
+
+    <Button
+        android:id="@+id/button"
+        style="@style/AuthButton"
+        app:backgroundTint="@null"
+        android:text="@string/delete_profile"
+        android:layout_marginTop="10dp"/>
+
+    <Button
+        android:id="@+id/button2"
+        style="@style/AuthButton"
+        app:backgroundTint="@null"
+        android:text="@string/logout"
+        android:layout_marginTop="10dp"
+        />
+
+    <Button
+        android:id="@+id/button3"
+        style="@style/AuthButton"
+        app:backgroundTint="@null"
+        android:text="@string/profile"
+        android:layout_marginTop="10dp"/>
+
+    <Button
+        android:id="@+id/button4"
+        style="@style/AuthButton"
+        app:backgroundTint="@null"
+        android:text="@string/category"
+        android:layout_marginTop="10dp"/>
+
+    <Button
+        android:id="@+id/button5"
+        style="@style/AuthButton"
+        app:backgroundTint="@null"
+        android:text="@string/whishlist"
+        android:layout_marginTop="10dp"/>
+</LinearLayout>
