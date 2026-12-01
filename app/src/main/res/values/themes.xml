@@ -2,7 +2,6 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.BrainyBeam" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:fontFamily">@font/martian_mono_medium</item>
     </style>

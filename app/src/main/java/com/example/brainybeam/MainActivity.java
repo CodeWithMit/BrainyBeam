@@ -15,13 +15,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.interpolator.view.animation.FastOutLinearInInterpolator;
 
 public class MainActivity extends AppCompatActivity {
 
     private ImageView ivLogo;
     private TextView tvAppName;
-    private  int DurationLogo=1200,DurationText=1000;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,33 +28,33 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
         ivLogo = findViewById(R.id.ivLogo);
         tvAppName = findViewById(R.id.tvAppName);
 
         ivLogo.animate()
                 .alpha(1f)
-                .scaleX(1f)
-                .scaleY(1f)
-                .setDuration(DurationLogo)
-                .setInterpolator(new FastOutLinearInInterpolator())
+                .scaleX(20f)
+                .scaleY(20f)
+                .setDuration(1000)
+                .withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        ivLogo.animate()
+                                .alpha(1f)
+                                .scaleX(1f)
+                                .scaleY(1f)
+                                .setDuration(1000)
+                                .start();
+                    }
+                })
                 .start();
-
         tvAppName.animate()
                 .alpha(1f)
                 .translationY(0f)
-                .setDuration(DurationText)
+                .setDuration(1000)
                 .setStartDelay(300)
                 .setInterpolator(new DecelerateInterpolator())
                 .start();
-
-
-        // Delay navigation until splash screen animation finishes
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             SharedPreferences sharedPreferences = getSharedPreferences(ConstantName.SHARED_PREF_NAME, MODE_PRIVATE);
             String name = sharedPreferences.getString(ConstantName.COLUMN_NAME, "");
@@ -68,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
             }
             startActivity(intent);
             finish();
-        }, 2200);
+        }, 3000);
     }
 
 }
