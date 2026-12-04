@@ -40,7 +40,6 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void run() {
                         ivLogo.animate()
-                                .alpha(1f)
                                 .scaleX(1f)
                                 .scaleY(1f)
                                 .setDuration(500)
