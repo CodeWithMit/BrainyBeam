@@ -16,7 +16,6 @@
         android:alpha="0"
         android:scaleX="1"
         android:scaleY="1"
-        android:contentDescription="App Logo"
         android:src="@drawable/app_drawer" />
 
     <TextView
