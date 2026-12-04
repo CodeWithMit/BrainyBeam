@@ -16,8 +16,11 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class DashBoardPage extends AppCompatActivity {
     Button btnDeleteProfile,btnLogOut,btnProfile,btnCategory,btnWhishlist;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SharedPreferences sharedPreferences = getSharedPreferences(ConstantName.SHARED_PREF_NAME, MODE_PRIVATE);
+        SharedPreferences.Editor editor=sharedPreferences.edit();
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_dash_board_page);
@@ -34,8 +37,7 @@ public class DashBoardPage extends AppCompatActivity {
                     .setCancelable(false)
                     .setPositiveButton("Yes, Logout", (d, which) -> {
 
-                        SharedPreferences sharedPreferences = getSharedPreferences(ConstantName.SHARED_PREF_NAME, MODE_PRIVATE);
-                        SharedPreferences.Editor editor=sharedPreferences.edit();
+
                         editor.clear();
                         editor.apply();
                         Toast.makeText(DashBoardPage.this, "Logged Out Successfully", Toast.LENGTH_SHORT).show();
