@@ -49,8 +49,7 @@ public class DashBoardPage extends AppCompatActivity {
                         d.dismiss();
                     })
                     .show();
-            dialog.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(ContextCompat.getColor(this,R.color.primary_blue));
-            dialog.getButton(DialogInterface.BUTTON_NEGATIVE).setTextColor(ContextCompat.getColor(this,R.color.text_primary));
+
         });
     }
 }

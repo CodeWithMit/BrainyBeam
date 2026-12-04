@@ -36,16 +36,11 @@ public class MainActivity extends AppCompatActivity {
                 .scaleX(20f)
                 .scaleY(20f)
                 .setDuration(500)
-                .withEndAction(new Runnable() {
-                    @Override
-                    public void run() {
-                        ivLogo.animate()
-                                .scaleX(1f)
-                                .scaleY(1f)
-                                .setDuration(500)
-                                .start();
-                    }
-                })
+                .withEndAction(() -> ivLogo.animate()
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setDuration(500)
+                        .start())
                 .start();
         tvAppName.animate()
                 .alpha(1f)
