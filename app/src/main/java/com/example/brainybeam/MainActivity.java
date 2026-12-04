@@ -6,21 +6,15 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.animation.DecelerateInterpolator;
-import android.view.animation.OvershootInterpolator;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
     private ImageView ivLogo;
-    private TextView tvAppName;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,7 +23,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         ivLogo = findViewById(R.id.ivLogo);
-        tvAppName = findViewById(R.id.tvAppName);
+        TextView tvAppName = findViewById(R.id.tvAppName);
 
         ivLogo.animate()
                 .alpha(1f)
