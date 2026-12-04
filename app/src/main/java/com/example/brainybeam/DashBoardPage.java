@@ -1,16 +1,10 @@
 package com.example.brainybeam;
-
-import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.Toast;
-
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -30,26 +24,19 @@ public class DashBoardPage extends AppCompatActivity {
         btnCategory=findViewById(R.id.btnCategory);
         btnWhishlist=findViewById(R.id.btnWhishlist);
 
-        btnLogOut.setOnClickListener(v -> {
-            AlertDialog dialog =new MaterialAlertDialogBuilder(this)
-                    .setTitle("Logout")
-                    .setMessage("Are you sure you want to log out of your account?")
-                    .setCancelable(false)
-                    .setPositiveButton("Yes, Logout", (d, which) -> {
-
-
-                        editor.clear();
-                        editor.apply();
-                        Toast.makeText(DashBoardPage.this, "Logged Out Successfully", Toast.LENGTH_SHORT).show();
-                        Intent intent=new Intent(DashBoardPage.this,Loginpage.class);
-                        startActivity(intent);
-                        finish();
-                    })
-                    .setNegativeButton("Cancel", (d, which) -> {
-                        d.dismiss();
-                    })
-                    .show();
-
-        });
+        btnLogOut.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
+                .setTitle("Logout")
+                .setMessage("Are you sure you want to log out of your account?")
+                .setCancelable(false)
+                .setPositiveButton("Yes, Logout", (d, which) -> {
+                    editor.clear();
+                    editor.apply();
+                    Toast.makeText(DashBoardPage.this, "Logged Out Successfully", Toast.LENGTH_SHORT).show();
+                    Intent intent=new Intent(DashBoardPage.this,Loginpage.class);
+                    startActivity(intent);
+                    finish();
+                })
+                .setNegativeButton("Cancel", (d, which) -> d.dismiss())
+                .show());
     }
 }
