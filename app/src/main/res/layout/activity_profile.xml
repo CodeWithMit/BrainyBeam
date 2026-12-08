@@ -15,7 +15,7 @@
         />
 
     <EditText
-        android:id="@+id/etName"
+        android:id="@+id/etName_Profile"
         style="@style/AuthInput"
         android:layout_marginTop="24dp"
         android:drawableStart="@drawable/ic_person"
@@ -24,7 +24,7 @@
         />
 
     <EditText
-        android:id="@+id/etRegisterEmail"
+        android:id="@+id/etEmail_Profile"
         style="@style/AuthInput"
         android:layout_marginTop="10dp"
         android:drawableStart="@drawable/ic_email"
@@ -32,7 +32,7 @@
         android:inputType="textEmailAddress" />
 
     <EditText
-        android:id="@+id/etContact"
+        android:id="@+id/etContact_Profile"
         style="@style/AuthInput"
         android:layout_marginTop="10dp"
         android:drawableStart="@drawable/ic_phone"
@@ -41,7 +41,7 @@
         />
 
     <EditText
-        android:id="@+id/etRegisterPassword"
+        android:id="@+id/etPassword_Profile"
         style="@style/AuthInput"
         android:layout_marginTop="10dp"
         android:drawableStart="@drawable/ic_lock"
@@ -49,20 +49,28 @@
         android:inputType="textPassword" />
 
     <EditText
-        android:id="@+id/etConfirmPassword"
+        android:id="@+id/etConfirmPassword_Profile"
         style="@style/AuthInput"
         android:layout_marginTop="10dp"
         android:autofillHints=""
         android:drawableStart="@drawable/ic_lock"
         android:hint="@string/confirm_password"
         android:inputType="textPassword"
+        android:visibility="gone"
         />
 
     <Button
-        android:id="@+id/btnSignUp"
+        android:id="@+id/btnEditProfile"
         style="@style/AuthButton"
         android:layout_marginTop="10dp"
         app:backgroundTint="@null"
-        android:text="@string/sign_up" />
+        android:text="@string/edit_profile" />
+    <Button
+        android:id="@+id/btnUpdateProfile"
+        style="@style/AuthButton"
+        android:layout_marginTop="10dp"
+        app:backgroundTint="@null"
+        android:text="@string/update_profile"
+        android:visibility="gone"/>
 
 </LinearLayout>

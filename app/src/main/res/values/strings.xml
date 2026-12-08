@@ -23,4 +23,6 @@
     <string name="category">Category</string>
     <string name="whishlist">Whishlist</string>
     <string name="profile_title">Profile</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="update_profile">Update Profile</string>
 </resources>

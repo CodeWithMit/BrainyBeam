@@ -73,11 +73,12 @@ public class Loginpage extends AppCompatActivity {
                             String Cname = cursor.getString(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_NAME));
                             String Cemail = cursor.getString(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_EMAIL));
                             String Ccontact = cursor.getString(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_CONTACT));
-
+                            String Passwoord = cursor.getString(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_PASSWORD));
                             editor.putInt(ConstantName.COLUMN_ID, Cid);
                             editor.putString(ConstantName.COLUMN_NAME, Cname);
                             editor.putString(ConstantName.COLUMN_EMAIL, Cemail);
                             editor.putString(ConstantName.COLUMN_CONTACT, Ccontact);
+                            editor.putString(ConstantName.COLUMN_PASSWORD, password);
                             editor.apply();
                             Intent intent = new Intent(Loginpage.this, DashBoardPage.class);
                             startActivity(intent);
