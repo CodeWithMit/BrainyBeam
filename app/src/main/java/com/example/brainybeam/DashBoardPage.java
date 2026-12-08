@@ -28,6 +28,11 @@ public class DashBoardPage extends AppCompatActivity {
         btnCategory = findViewById(R.id.btnCategory);
         btnWhishlist = findViewById(R.id.btnWhishlist);
 
+        btnProfile.setOnClickListener(v -> {
+            Intent intent = new Intent(DashBoardPage.this, ProfileActivity.class);
+            startActivity(intent);
+        });
+
         btnLogOut.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
                 .setTitle("Logout")
                 .setMessage("Are you sure you want to log out of your account?")
@@ -78,4 +83,6 @@ public class DashBoardPage extends AppCompatActivity {
         startActivity(intent);
         finish();
     }
+
+
 }
