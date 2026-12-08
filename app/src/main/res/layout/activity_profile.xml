@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ProfileActivity"
+    android:orientation="vertical"
+    android:gravity="center">
+    <TextView
+        style="@style/TextviewTitle"
+        android:text="@string/profile_title"
+        android:gravity="center"
+        />
+
+    <EditText
+        android:id="@+id/etName"
+        style="@style/AuthInput"
+        android:layout_marginTop="24dp"
+        android:drawableStart="@drawable/ic_person"
+        android:hint="@string/name"
+        android:inputType="textPersonName"
+        />
+
+    <EditText
+        android:id="@+id/etRegisterEmail"
+        style="@style/AuthInput"
+        android:layout_marginTop="10dp"
+        android:drawableStart="@drawable/ic_email"
+        android:hint="@string/email"
+        android:inputType="textEmailAddress" />
+
+    <EditText
+        android:id="@+id/etContact"
+        style="@style/AuthInput"
+        android:layout_marginTop="10dp"
+        android:drawableStart="@drawable/ic_phone"
+        android:hint="@string/contact_number"
+        android:inputType="phone"
+        />
+
+    <EditText
+        android:id="@+id/etRegisterPassword"
+        style="@style/AuthInput"
+        android:layout_marginTop="10dp"
+        android:drawableStart="@drawable/ic_lock"
+        android:hint="@string/password"
+        android:inputType="textPassword" />
+
+    <EditText
+        android:id="@+id/etConfirmPassword"
+        style="@style/AuthInput"
+        android:layout_marginTop="10dp"
+        android:autofillHints=""
+        android:drawableStart="@drawable/ic_lock"
+        android:hint="@string/confirm_password"
+        android:inputType="textPassword"
+        />
+
+    <Button
+        android:id="@+id/btnSignUp"
+        style="@style/AuthButton"
+        android:layout_marginTop="10dp"
+        app:backgroundTint="@null"
+        android:text="@string/sign_up" />
+
+</LinearLayout>

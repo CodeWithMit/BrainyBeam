@@ -22,4 +22,5 @@
     <string name="profile">Profile</string>
     <string name="category">Category</string>
     <string name="whishlist">Whishlist</string>
+    <string name="profile_title">Profile</string>
 </resources>
