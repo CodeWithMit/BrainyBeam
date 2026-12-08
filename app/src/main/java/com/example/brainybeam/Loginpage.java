@@ -78,7 +78,7 @@ public class Loginpage extends AppCompatActivity {
                             editor.putString(ConstantName.COLUMN_NAME, Cname);
                             editor.putString(ConstantName.COLUMN_EMAIL, Cemail);
                             editor.putString(ConstantName.COLUMN_CONTACT, Ccontact);
-                            editor.putString(ConstantName.COLUMN_PASSWORD, password);
+                            editor.putString(ConstantName.COLUMN_PASSWORD, Passwoord);
                             editor.apply();
                             Intent intent = new Intent(Loginpage.this, DashBoardPage.class);
                             startActivity(intent);

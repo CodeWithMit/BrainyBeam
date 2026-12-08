@@ -1,11 +1,14 @@
 package com.example.brainybeam;
 
+import android.content.ContentValues;
 import android.content.SharedPreferences;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -16,6 +19,9 @@ import androidx.core.view.WindowInsetsCompat;
 public class ProfileActivity extends AppCompatActivity {
     EditText etName,etEmail,etContact,etPassword,etConfirmPassword;
     Button btnEditProfile,btnUpdateProfile;
+    SQLiteDatabase db;
+    SharedPreferences sharedPreferences;
+    SharedPreferences.Editor editor;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -26,6 +32,10 @@ public class ProfileActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        db = openOrCreateDatabase(ConstantName.DATABASE_NAME, MODE_PRIVATE, null);
+        sharedPreferences = getSharedPreferences(ConstantName.SHARED_PREF_NAME, MODE_PRIVATE);
+        editor = sharedPreferences.edit();
+
         etName=findViewById(R.id.etName_Profile);
         etEmail=findViewById(R.id.etEmail_Profile);
         etContact=findViewById(R.id.etContact_Profile);
@@ -40,7 +50,8 @@ public class ProfileActivity extends AppCompatActivity {
         etEmail.setText(sp.getString(ConstantName.COLUMN_EMAIL, ""));
         etContact.setText(sp.getString(ConstantName.COLUMN_CONTACT, ""));
         etPassword.setText(sp.getString(ConstantName.COLUMN_PASSWORD, ""));
-
+        etConfirmPassword.setText(sp.getString(ConstantName.COLUMN_PASSWORD, ""));
+        setdata(false);
 
         btnEditProfile.setOnClickListener(view -> {
             setdata(true);
@@ -54,6 +65,7 @@ public class ProfileActivity extends AppCompatActivity {
             String contact = etContact.getText().toString();
             String password = etPassword.getText().toString();
             String confirmPassword = etConfirmPassword.getText().toString();
+
             if(name.isEmpty() || name.length()<3){
                 etName.setError("Please enter your name");
                 etName.requestFocus();
@@ -98,6 +110,26 @@ public class ProfileActivity extends AppCompatActivity {
                 etConfirmPassword.setError("Password does not match");
                 etConfirmPassword.requestFocus();
                 return;
+            }else{
+                int ID=sp.getInt(ConstantName.COLUMN_ID, 0);
+                ContentValues values= new ContentValues();
+                values.put(ConstantName.COLUMN_NAME, name);
+                values.put(ConstantName.COLUMN_EMAIL, email);
+                values.put(ConstantName.COLUMN_CONTACT, contact);
+                values.put(ConstantName.COLUMN_PASSWORD, password);
+                db.update(ConstantName.TABLE_NAME, values, ConstantName.COLUMN_ID + " = ?", new String[]{String.valueOf(ID)});
+                editor.putString(ConstantName.COLUMN_NAME, name);
+                editor.putString(ConstantName.COLUMN_EMAIL, email);
+                editor.putString(ConstantName.COLUMN_CONTACT, contact);
+                editor.putString(ConstantName.COLUMN_PASSWORD, password);
+                editor.apply();
+                Toast.makeText(this, "Update Successfully", Toast.LENGTH_SHORT).show();
+                setdata(false);
+                btnUpdateProfile.setVisibility(View.GONE);
+                btnEditProfile.setVisibility(View.VISIBLE);
+                etConfirmPassword.setVisibility(View.GONE);
+                db.close();
+
             }
         });
 
