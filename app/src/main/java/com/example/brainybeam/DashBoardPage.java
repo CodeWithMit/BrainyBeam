@@ -52,7 +52,6 @@ public class DashBoardPage extends AppCompatActivity {
         Toast.makeText(DashBoardPage.this, "Logged Out Successfully", Toast.LENGTH_SHORT).show();
 
         Intent intent = new Intent(DashBoardPage.this, Loginpage.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
     }
@@ -76,7 +75,6 @@ public class DashBoardPage extends AppCompatActivity {
         Toast.makeText(DashBoardPage.this, "Profile Deleted Successfully", Toast.LENGTH_SHORT).show();
 
         Intent intent = new Intent(DashBoardPage.this, Loginpage.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
     }
