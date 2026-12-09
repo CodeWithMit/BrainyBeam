@@ -2,6 +2,7 @@ package com.example.brainybeam;
 
 import android.content.ContentValues;
 import android.content.SharedPreferences;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.util.Patterns;
@@ -117,6 +118,39 @@ public class ProfileActivity extends AppCompatActivity {
                 values.put(ConstantName.COLUMN_EMAIL, email);
                 values.put(ConstantName.COLUMN_CONTACT, contact);
                 values.put(ConstantName.COLUMN_PASSWORD, password);
+                String SearchQuery = "SELECT " +
+                        ConstantName.COLUMN_EMAIL + ", " +
+                        ConstantName.COLUMN_CONTACT +
+                        " FROM " + ConstantName.TABLE_NAME +
+                        " WHERE (" +
+                        ConstantName.COLUMN_EMAIL + " = ? OR " +
+                        ConstantName.COLUMN_CONTACT + " = ?" +
+                        ") AND " +
+                        ConstantName.COLUMN_ID + " != ? LIMIT 1";
+
+                String[] searchArgs = {
+                        email,
+                        contact,
+                        String.valueOf(ID)
+                };
+                try (Cursor cursor = db.rawQuery(SearchQuery, searchArgs)) {
+                    if (cursor.getCount() > 0) {
+                        if (cursor.moveToFirst()) {
+                            String emailFromDB = cursor.getString(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_EMAIL));
+                            String contactFromDB = cursor.getString(cursor.getColumnIndexOrThrow(ConstantName.COLUMN_CONTACT));
+                            if (email.equals(emailFromDB)) {
+                                etEmail.setError("Email already exists");
+                                etEmail.requestFocus();
+                                return;
+                            }
+                            if (contact.equals(contactFromDB)) {
+                                etContact.setError("Contact already exists");
+                                etContact.requestFocus();
+                                return;
+                            }
+                        }
+                    }
+                }
                 db.update(ConstantName.TABLE_NAME, values, ConstantName.COLUMN_ID + " = ?", new String[]{String.valueOf(ID)});
                 editor.putString(ConstantName.COLUMN_NAME, name);
                 editor.putString(ConstantName.COLUMN_EMAIL, email);
@@ -128,7 +162,6 @@ public class ProfileActivity extends AppCompatActivity {
                 btnUpdateProfile.setVisibility(View.GONE);
                 btnEditProfile.setVisibility(View.VISIBLE);
                 etConfirmPassword.setVisibility(View.GONE);
-                db.close();
 
             }
         });
@@ -140,5 +173,13 @@ public class ProfileActivity extends AppCompatActivity {
         etContact.setEnabled(b);
         etPassword.setEnabled(b);
         etConfirmPassword.setEnabled(b);
+    }
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (db != null && db.isOpen()) {
+            db.close();
+        }
     }
 }

@@ -149,4 +149,12 @@ public class SignUP extends AppCompatActivity {
             startActivity(intent);
         });
     }
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (db != null && db.isOpen()) {
+            db.close();
+        }
+    }
 }
