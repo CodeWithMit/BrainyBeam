@@ -28,6 +28,11 @@ public class DashBoardPage extends AppCompatActivity {
         btnCategory = findViewById(R.id.btnCategory);
         btnWhishlist = findViewById(R.id.btnWhishlist);
 
+        btnCategory.setOnClickListener(v -> {
+            Intent intent = new Intent(DashBoardPage.this, CategoryActivity.class);
+            startActivity(intent);
+        });
+
         btnProfile.setOnClickListener(v -> {
             Intent intent = new Intent(DashBoardPage.this, ProfileActivity.class);
             startActivity(intent);
