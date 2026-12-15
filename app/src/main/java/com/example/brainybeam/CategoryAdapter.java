@@ -1,6 +1,7 @@
 package com.example.brainybeam;
 
 import android.content.Context;
+import android.content.Intent;
 import android.media.Image;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -44,6 +45,12 @@ public class CategoryAdapter extends Adapter<CategoryAdapter.ViewHolder> {
     public void onBindViewHolder(@NonNull CategoryAdapter.ViewHolder holder, int position) {
         holder.image.setImageResource(imageArray[position]);
         holder.textView.setText(nameArray[position]);
+
+        holder.itemView.setOnClickListener(v -> {
+                Intent intent = new Intent(context, SubCategoryActivity.class);
+                intent.putExtra("CategoryID", idArray[position]);
+                context.startActivity(intent);
+        });
 
     }
 
