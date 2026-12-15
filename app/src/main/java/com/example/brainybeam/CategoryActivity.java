@@ -30,10 +30,10 @@ public class CategoryActivity extends AppCompatActivity {
             return insets;
         });
         recyclerView=findViewById(R.id.Category_RecyclerView);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-//        recyclerView.setLayoutManager(new GridLayoutManager(this, 3));
-//       recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
-//        recyclerView.setLayoutManager(new StaggeredGridLayoutManager(1, StaggeredGridLayoutManager.HORIZONTAL));
+//        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+//        recyclerView.setLayoutManager(new GridLayoutManager(this, 2));
+       recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
+//        recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.HORIZONTAL));
         CategoryAdapter adapter=new CategoryAdapter(CategoryActivity.this,idArray,nameArray,imageArray);
         recyclerView.setAdapter(adapter);
 
