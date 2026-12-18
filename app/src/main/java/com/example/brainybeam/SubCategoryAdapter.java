@@ -10,17 +10,26 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
+
 public class SubCategoryAdapter extends RecyclerView.Adapter<SubCategoryAdapter.ViewHolder> {
     Context context;
-    private int[] idArray;
-    private String[] nameArray;
-    private int[] imageArray;
-    public SubCategoryAdapter(Context context,int[]idArray, String[] nameArray, int[] imageArray){
-        this.idArray=idArray;
-        this.nameArray=nameArray;
-        this.imageArray=imageArray;
-        this.context=context;
-    }
+    ArrayList<SubCategory> subCategories;
+//    private int[] idArray;
+//    private String[] nameArray;
+//    private int[] imageArray;
+//    public SubCategoryAdapter(Context context,int[]idArray, String[] nameArray, int[] imageArray){
+//        this.idArray=idArray;
+//        this.nameArray=nameArray;
+//        this.imageArray=imageArray;
+//        this.context=context;
+//    }
+
+
+public SubCategoryAdapter(Context context, ArrayList<SubCategory> subCategories){
+    this.subCategories=subCategories;
+    this.context=context;
+}
     @NonNull
     @Override
     public SubCategoryAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -39,12 +48,12 @@ public class SubCategoryAdapter extends RecyclerView.Adapter<SubCategoryAdapter.
 
     @Override
     public void onBindViewHolder(@NonNull SubCategoryAdapter.ViewHolder holder, int position) {
-        holder.image.setImageResource(imageArray[position]);
-        holder.textView.setText(nameArray[position]+idArray[position]);
+        holder.image.setImageResource(subCategories.get(position).getSUB_CATEGORY_IMAGE());
+        holder.textView.setText(subCategories.get(position).getSUB_CATEGORY_NAME());
     }
 
     @Override
     public int getItemCount() {
-        return idArray.length;
+        return subCategories.size();
     }
 }

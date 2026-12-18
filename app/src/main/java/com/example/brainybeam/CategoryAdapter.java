@@ -13,17 +13,25 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.Adapter;
 
+import java.util.ArrayList;
+
 public class CategoryAdapter extends Adapter<CategoryAdapter.ViewHolder> {
     Context context;
-    private int[] idArray;
-    private String[] nameArray;
-    private int[] imageArray;
-    public CategoryAdapter(Context context, int[] idArray, String[] nameArray, int[] imageArray) {
-            this.idArray=idArray;
-            this.nameArray=nameArray;
-            this.imageArray=imageArray;
-            this.context=context;
-    }
+//    private int[] idArray;
+//    private String[] nameArray;
+//    private int[] imageArray;
+
+//    public CategoryAdapter(Context context, int[] idArray, String[] nameArray, int[] imageArray) {
+//            this.idArray=idArray;
+//            this.nameArray=nameArray;
+//            this.imageArray=imageArray;
+//            this.context=context;
+//    }
+    ArrayList<CategoryModel> categories;
+public CategoryAdapter(Context context, ArrayList<CategoryModel> categories) {
+    this.categories=categories;
+    this.context=context;
+}
 
     @NonNull
     @Override
@@ -43,12 +51,12 @@ public class CategoryAdapter extends Adapter<CategoryAdapter.ViewHolder> {
 
     @Override
     public void onBindViewHolder(@NonNull CategoryAdapter.ViewHolder holder, int position) {
-        holder.image.setImageResource(imageArray[position]);
-        holder.textView.setText(nameArray[position]);
+        holder.image.setImageResource(categories.get(position).getImage());
+        holder.textView.setText(categories.get(position).getName());
 
         holder.itemView.setOnClickListener(v -> {
                 Intent intent = new Intent(context, SubCategoryActivity.class);
-                intent.putExtra("CategoryID", idArray[position]);
+                intent.putExtra("CategoryID", categories.get(position).getId());
                 context.startActivity(intent);
         });
 
@@ -56,7 +64,7 @@ public class CategoryAdapter extends Adapter<CategoryAdapter.ViewHolder> {
 
     @Override
     public int getItemCount() {
-        return idArray.length;
+        return categories.size();
     }
 
 
