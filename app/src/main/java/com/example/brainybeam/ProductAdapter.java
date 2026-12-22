@@ -2,7 +2,9 @@ package com.example.brainybeam;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Paint;
+import android.os.Parcelable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.StrikethroughSpan;
@@ -68,6 +70,11 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
 
         holder.Product_Original_Price.setText(spannable);
         holder.Product_Discount_Price.setText("₹" + currentProduct.getDiscountPrice());
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(context, ProductDetailActivity.class);
+            intent.putExtra("product", currentProduct);
+            context.startActivity(intent);
+        });
 
     }
     @Override

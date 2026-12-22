@@ -1,6 +1,11 @@
 package com.example.brainybeam;
 
-public class Product {
+import android.os.Parcel;
+import android.os.Parcelable;
+
+import androidx.annotation.NonNull;
+
+public class Product  implements Parcelable {
     private int product_id;
     private int subcategory_id;
     private String product_name;
@@ -20,6 +25,29 @@ public class Product {
         this.discountPrice = discountPrice;
         this.subcategory_id = subcategory_id;
     }
+
+    protected Product(Parcel in) {
+        product_id = in.readInt();
+        subcategory_id = in.readInt();
+        product_name = in.readString();
+        product_desc = in.readString();
+        product_image = in.readInt();
+        originalPrice = in.readInt();
+        discountPrice = in.readInt();
+    }
+
+    public static final Creator<Product> CREATOR = new Creator<Product>() {
+        @Override
+        public Product createFromParcel(Parcel in) {
+            return new Product(in);
+        }
+
+        @Override
+        public Product[] newArray(int size) {
+            return new Product[size];
+        }
+    };
+
     public int getOriginalPrice() {
         return originalPrice;
     }
@@ -77,4 +105,19 @@ public class Product {
     }
 
 
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(@NonNull Parcel dest, int flags) {
+        dest.writeInt(product_id);
+        dest.writeInt(subcategory_id);
+        dest.writeString(product_name);
+        dest.writeString(product_desc);
+        dest.writeInt(product_image);
+        dest.writeInt(originalPrice);
+        dest.writeInt(discountPrice);
+    }
 }
