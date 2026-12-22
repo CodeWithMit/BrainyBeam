@@ -38,19 +38,13 @@ public class ProductDetailActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
-            LinearLayout floatingGlassBar = findViewById(R.id.floatingGlassBar);
-            floatingGlassBar.setRenderEffect(
-                    android.graphics.RenderEffect.createBlurEffect(
-                            20f, 20f, android.graphics.Shader.TileMode.CLAMP
-                    )
-            );
-        }
         ivProductImage=findViewById(R.id.productDetailImage);
         tvProductName=findViewById(R.id.productDetailName);
         tvProductDiscountPrice=findViewById(R.id.productDetailDiscountPrice);
         tvProductOriginalPrice=findViewById(R.id.productDetailOriginalPrice);
         tvProductDesc=findViewById(R.id.productDetailDesc);
+        btnAddToCart=findViewById(R.id.btnAddToCart);
+        btnBuyNow=findViewById(R.id.btnBuyNow);
      Product product= getProductFromIntent();
         if (product != null) {
             displayProductDetails(product);
@@ -84,5 +78,13 @@ public class ProductDetailActivity extends AppCompatActivity {
                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
         );
         tvProductOriginalPrice.setText(spannable);
+
+        btnAddToCart.setOnClickListener(v ->
+                Toast.makeText(ProductDetailActivity.this, product.getProduct_name() + " added to cart", Toast.LENGTH_SHORT).show()
+        );
+
+        btnBuyNow.setOnClickListener(v ->
+                Toast.makeText(ProductDetailActivity.this, "Buying " + product.getProduct_name(), Toast.LENGTH_SHORT).show()
+        );
     }
 }

@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient
-        android:angle="135"
-        android:endColor="#B3FFFFFF"
-        android:startColor="#E6FFFFFF" />
+    <!-- Pure transparent fill (no white tint) -->
+    <solid android:color="#00000000" />
     <corners android:radius="28dp" />
-    <!-- Subtle glossy rim highlight -->
+    <!-- Thin outer rim so the floating pill shape remains visible -->
     <stroke
         android:width="1.5dp"
-        android:color="#99FFFFFF" />
+        android:color="#40212121" />
 </shape>

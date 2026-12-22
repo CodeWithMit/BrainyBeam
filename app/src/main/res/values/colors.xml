@@ -10,4 +10,7 @@
     <color name="hint_text">#9299A5</color>
     <color name="white">#FFFFFF</color>
     <color name="dark_backgroud">#000000</color>
+    <color name="btn_cart_text">#212121</color>
+    <color name="btn_cart_border">#4D212121</color>
+    <color name="btn_cart_bg">#40FFFFFF</color>
 </resources>

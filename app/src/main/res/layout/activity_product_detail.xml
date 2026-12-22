@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     tools:context=".ProductDetailActivity"
     >
-   <!-- 1. Main Content (75% Image / 25% Scrollable Details) -->
+    <!-- 1. Main Content (75% Image / 25% Scrollable Details) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -19,21 +19,14 @@
             android:id="@+id/productDetailImage"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="7.5"
+            android:layout_weight="5"
             android:scaleType="fitCenter"
             android:src="@drawable/gatsby" />
 
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="2.5"
-            android:clipToPadding="false"
-            android:fillViewport="true"
-            android:paddingBottom="96dp">
-
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="5"
                 android:orientation="vertical"
                 android:padding="16dp">
 
@@ -42,7 +35,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Product Title"
-                    android:textColor="#212121"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -68,10 +60,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:text="M.R.P.: ₹1,499"
-                        android:textColor="#757575"
                         android:textSize="14sp" />
                 </LinearLayout>
-
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:fillViewport="true"
+                    android:paddingBottom="96dp">
                 <TextView
                     android:id="@+id/productDetailDesc"
                     android:layout_width="match_parent"
@@ -79,11 +75,9 @@
                     android:layout_marginTop="8dp"
                     android:lineSpacingExtra="3dp"
                     android:text="Full product description goes here..."
-                    android:textColor="#424242"
                     android:textSize="14sp" />
-
+                </ScrollView>
             </LinearLayout>
-        </ScrollView>
 
     </LinearLayout>
     <LinearLayout
@@ -110,7 +104,7 @@
             app:backgroundTint="@null"
             android:text="Add to Cart"
             android:textAllCaps="false"
-            android:textColor="#212121"
+            android:textColor="@color/btn_cart_text"
             android:textSize="15sp"
             android:textStyle="bold" />
 

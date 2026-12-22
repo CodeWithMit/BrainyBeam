@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="btn_cart_text">#FFFFFF</color>
+    <color name="btn_cart_border">#80FFFFFF</color>
+    <color name="btn_cart_bg">#26FFFFFF</color>
+</resources>
