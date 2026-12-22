@@ -1,6 +1,7 @@
 package com.example.brainybeam;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -50,6 +51,11 @@ public SubCategoryAdapter(Context context, ArrayList<SubCategory> subCategories)
     public void onBindViewHolder(@NonNull SubCategoryAdapter.ViewHolder holder, int position) {
         holder.image.setImageResource(subCategories.get(position).getSUB_CATEGORY_IMAGE());
         holder.textView.setText(subCategories.get(position).getSUB_CATEGORY_NAME());
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent=new Intent(context,ProductActivity.class);
+            intent.putExtra("SUB_CATEGORY_ID",subCategories.get(position).getSUB_CATEGORY_ID());
+            context.startActivity(intent);
+        });
     }
 
     @Override

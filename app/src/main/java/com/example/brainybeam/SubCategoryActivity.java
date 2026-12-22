@@ -22,7 +22,7 @@ public class SubCategoryActivity extends AppCompatActivity {
     String[] subcategoryNameArray = {"Earbuds", "Headphones", "Mobile Phone",
             "Shirts", "Jeans", "T-shirts",
             "Fiction", "Horror", "Novel"};
-    int[] subcategoryImageArray = {R.drawable.earbuds, R.drawable.headphone, R.drawable.mobile,
+    int[] subcategoryImageArray = {R.drawable.earbuds, R.drawable.headphone, R.drawable.boat120,
             R.drawable.shirt, R.drawable.jeans, R.drawable.thsirt,
             R.drawable.fiction, R.drawable.horror, R.drawable.novel};
 
