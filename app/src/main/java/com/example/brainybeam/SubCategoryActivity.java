@@ -66,33 +66,6 @@ public class SubCategoryActivity extends AppCompatActivity {
             }
 
         }
-
-
-
-//        int count = 0;
-//
-//        for (int i = 0; i < categoryIdArray.length; i++) {
-//            if (categoryIdArray[i] == id) {
-//                count++;
-//            }
-//        }
-//        if (count == 0) {
-//            finish();
-//        }
-//        int[] NewArrayId=new int[count];
-//        String[] NewArrayName=new String[count];
-//        int[] NewArrayImage=new int[count];
-//
-//        int Index=0;
-//        for (int i=0; i<categoryIdArray.length; i++){
-//            if (categoryIdArray[i] == id){
-//                NewArrayId[Index]=subcategoryIdArray[i];
-//                NewArrayName[Index]=subcategoryNameArray[i];
-//                NewArrayImage[Index]=subcategoryImageArray[i];
-//                Index++;
-//            }
-//        }
-
         recyclerView=findViewById(R.id.SubCategory_RecyclerView);
          recyclerView.setLayoutManager(new LinearLayoutManager(this));
          SubCategoryAdapter adapter=new SubCategoryAdapter(this,subCategories);
