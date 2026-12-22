@@ -2,7 +2,6 @@ package com.example.brainybeam;
 
 import android.content.Context;
 import android.content.Intent;
-import android.media.Image;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,16 +16,7 @@ import java.util.ArrayList;
 
 public class CategoryAdapter extends Adapter<CategoryAdapter.ViewHolder> {
     Context context;
-//    private int[] idArray;
-//    private String[] nameArray;
-//    private int[] imageArray;
 
-//    public CategoryAdapter(Context context, int[] idArray, String[] nameArray, int[] imageArray) {
-//            this.idArray=idArray;
-//            this.nameArray=nameArray;
-//            this.imageArray=imageArray;
-//            this.context=context;
-//    }
     ArrayList<CategoryModel> categories;
 public CategoryAdapter(Context context, ArrayList<CategoryModel> categories) {
     this.categories=categories;
@@ -39,7 +29,7 @@ public CategoryAdapter(Context context, ArrayList<CategoryModel> categories) {
         View view= LayoutInflater.from(context).inflate(R.layout.item_category, parent,false);
         return new ViewHolder(view);
     }
-    public class ViewHolder extends RecyclerView.ViewHolder {
+    public static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView image;
         TextView textView;
         public ViewHolder(@NonNull View itemView) {
