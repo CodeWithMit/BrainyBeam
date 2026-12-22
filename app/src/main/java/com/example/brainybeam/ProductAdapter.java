@@ -3,6 +3,9 @@ package com.example.brainybeam;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Paint;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.StrikethroughSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -47,12 +50,25 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
     @SuppressLint({"SetTextI18n", "DefaultLocale"})
     @Override
     public void onBindViewHolder(@NonNull ProductAdapter.ViewHolder holder, int position) {
-        holder.Product_name.setText(products.get(position).getProduct_name());
-        holder.Product_desc.setText(products.get(position).getProduct_desc());
-        holder.Product_Original_Price.append(String.valueOf(products.get(position).getOriginalPrice()));
-        holder.Product_Original_Price.setPaintFlags(holder.Product_Original_Price.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
-        holder.Product_Discount_Price.append(String.valueOf(products.get(position).getDiscountPrice()));
-        holder.Product_Image.setImageResource(products.get(position).getProduct_image());
+        Product currentProduct = products.get(position);
+
+        holder.Product_name.setText(currentProduct.getProduct_name());
+        holder.Product_desc.setText(currentProduct.getProduct_desc());
+        holder.Product_Image.setImageResource(currentProduct.getProduct_image());
+
+// Apply SpannableString only on the original price
+        String originalPriceText = "₹" + currentProduct.getOriginalPrice();
+        SpannableString spannable = new SpannableString(originalPriceText);
+        spannable.setSpan(
+                new StrikethroughSpan(),
+                0,
+                originalPriceText.length(),
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        );
+
+        holder.Product_Original_Price.setText(spannable);
+        holder.Product_Discount_Price.setText("₹" + currentProduct.getDiscountPrice());
+
     }
     @Override
     public int getItemCount() {
