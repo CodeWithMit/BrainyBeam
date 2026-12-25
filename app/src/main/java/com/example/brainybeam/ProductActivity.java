@@ -59,63 +59,21 @@ public class ProductActivity extends AppCompatActivity {
         defaultProducts.add(new Product("Rich Dad Poor Dad", R.drawable.richdad,"Rich Dad Poor Dad - Personal Finance Book", 499, 299, 9));
         defaultProducts.add(new Product("The Power of Habit", R.drawable.powerofhabit,"The Power of Habit - Why We Do What We Do", 499, 349, 9));
         defaultProducts.add(new Product("Ikigai", R.drawable.ikigai,"Ikigai - The Japanese Secret to a Long and Happy Life", 399, 249, 9));
-        defaultProducts.add(new Product("Boat Airdopes 141", R.drawable.boat_141,
-                "boAt Airdopes 141 Bluetooth Truly Wireless Earbuds with 42H Playtime",
-                2990, 999, 1));
-
-        defaultProducts.add(new Product("Noise Buds VS104", R.drawable.noise_vs104,
-                "Noise Buds VS104 Truly Wireless Earbuds with 30H Playtime",
-                2499, 1199, 1));
-
-        defaultProducts.add(new Product("Realme Buds T300", R.drawable.realme_t300,
-                "Realme Buds T300 Wireless Earbuds with Active Noise Cancellation",
-                3999, 2299, 1));
-
-        defaultProducts.add(new Product("OnePlus Nord Buds 3", R.drawable.nord_buds3,
-                "OnePlus Nord Buds 3 with Deep Bass and Noise Cancellation",
-                2999, 1799, 1));
-
-        defaultProducts.add(new Product("JBL Wave Buds", R.drawable.jbl_wave,
-                "JBL Wave Buds True Wireless Earbuds with Deep Bass Sound",
-                4999, 2999, 1));
-        defaultProducts.add(new Product("Boat Rockerz 450", R.drawable.boat_rockerz450,
-                "boAt Rockerz 450 Bluetooth Wireless Headphones",
-                3990, 1499, 2));
-
-        defaultProducts.add(new Product("JBL Tune 510BT", R.drawable.jbl_510bt,
-                "JBL Tune 510BT Wireless On-Ear Headphones",
-                4999, 2999, 2));
-
-        defaultProducts.add(new Product("Sony WH-CH520", R.drawable.sony_ch520,
-                "Sony WH-CH520 Wireless Bluetooth Headphones",
-                5990, 3999, 2));
-
-        defaultProducts.add(new Product("Noise Two", R.drawable.noise_two,
-                "Noise Two Wireless Over-Ear Headphones",
-                4999, 1999, 2));
-
-        defaultProducts.add(new Product("Zebronics Duke", R.drawable.zebronics_duke,
-                "Zebronics Duke Wireless Bluetooth Headphones",
-                2999, 1299, 2));
-        defaultProducts.add(new Product("Samsung Galaxy M15", R.drawable.samsung_m15,
-                "Samsung Galaxy M15 5G Smartphone with AMOLED Display",
-                16999, 12499, 3));
-
-        defaultProducts.add(new Product("iPhone 15", R.drawable.iphone15,
-                "Apple iPhone 15 Smartphone with Dynamic Island",
-                69900, 54999, 3));
-
-        defaultProducts.add(new Product("Vivo T3x", R.drawable.vivo_t3x,
-                "Vivo T3x 5G Smartphone with Snapdragon Processor",
-                17999, 13999, 3));
-
-        defaultProducts.add(new Product("Realme Narzo 70", R.drawable.realme_narzo70,
-                "Realme Narzo 70 5G Smartphone with AMOLED Display",
-                17999, 13999, 3));
-
-        defaultProducts.add(new Product("Motorola G85", R.drawable.moto_g85,
-                "Motorola G85 5G Smartphone with pOLED Display",
-                19999, 15999, 3));
+        defaultProducts.add(new Product("Boat Airdopes 141", R.drawable.boat_141, "boAt Airdopes 141 Bluetooth Truly Wireless Earbuds with 42H Playtime", 2990, 999, 1));
+        defaultProducts.add(new Product("Noise Buds VS104", R.drawable.noise_vs104, "Noise Buds VS104 Truly Wireless Earbuds with 30H Playtime", 2499, 1199, 1));
+        defaultProducts.add(new Product("Realme Buds T300", R.drawable.realme_t300, "Realme Buds T300 Wireless Earbuds with Active Noise Cancellation", 3999, 2299, 1));
+        defaultProducts.add(new Product("OnePlus Nord Buds 3", R.drawable.nord_buds3, "OnePlus Nord Buds 3 with Deep Bass and Noise Cancellation", 2999, 1799, 1));
+        defaultProducts.add(new Product("JBL Wave Buds", R.drawable.jbl_wave, "JBL Wave Buds True Wireless Earbuds with Deep Bass Sound", 4999, 2999, 1));
+        defaultProducts.add(new Product("Boat Rockerz 450", R.drawable.boat_rockerz450, "boAt Rockerz 450 Bluetooth Wireless Headphones", 3990, 1499, 2));
+        defaultProducts.add(new Product("JBL Tune 510BT", R.drawable.jbl_510bt, "JBL Tune 510BT Wireless On-Ear Headphones", 4999, 2999, 2));
+        defaultProducts.add(new Product("Sony WH-CH520", R.drawable.sony_ch520, "Sony WH-CH520 Wireless Bluetooth Headphones", 5990, 3999, 2));
+        defaultProducts.add(new Product("Noise Two", R.drawable.noise_two, "Noise Two Wireless Over-Ear Headphones", 4999, 1999, 2));
+        defaultProducts.add(new Product("Zebronics Duke", R.drawable.zebronics_duke, "Zebronics Duke Wireless Bluetooth Headphones", 2999, 1299, 2));
+        defaultProducts.add(new Product("Samsung Galaxy M15", R.drawable.samsung_m15, "Samsung Galaxy M15 5G Smartphone with AMOLED Display", 16999, 12499, 3));
+        defaultProducts.add(new Product("iPhone 15", R.drawable.iphone15, "Apple iPhone 15 Smartphone with Dynamic Island", 69900, 54999, 3));
+        defaultProducts.add(new Product("Vivo T3x", R.drawable.vivo_t3x, "Vivo T3x 5G Smartphone with Snapdragon Processor", 17999, 13999, 3));
+        defaultProducts.add(new Product("Realme Narzo 70", R.drawable.realme_narzo70, "Realme Narzo 70 5G Smartphone with AMOLED Display", 17999, 13999, 3));
+        defaultProducts.add(new Product("Motorola G85", R.drawable.moto_g85, "Motorola G85 5G Smartphone with pOLED Display", 19999, 15999, 3));
 
     }
 

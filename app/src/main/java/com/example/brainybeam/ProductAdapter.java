@@ -70,7 +70,12 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         holder.Product_Discount_Price.setText("₹" + currentProduct.getDiscountPrice());
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(context, ProductDetailActivity.class);
-            intent.putExtra("product", currentProduct);
+            intent.putExtra("product_id",currentProduct.getProduct_id());
+            intent.putExtra("product_name",currentProduct.getProduct_name());
+            intent.putExtra("product_desc",currentProduct.getProduct_desc());
+            intent.putExtra("product_image",currentProduct.getProduct_image());
+            intent.putExtra("product_original_price",currentProduct.getOriginalPrice());
+            intent.putExtra("product_discount_price",currentProduct.getDiscountPrice());
             context.startActivity(intent);
         });
 

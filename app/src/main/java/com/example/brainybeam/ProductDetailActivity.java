@@ -45,46 +45,35 @@ public class ProductDetailActivity extends AppCompatActivity {
         tvProductDesc=findViewById(R.id.productDetailDesc);
         btnAddToCart=findViewById(R.id.btnAddToCart);
         btnBuyNow=findViewById(R.id.btnBuyNow);
-     Product product= getProductFromIntent();
-        if (product != null) {
-            displayProductDetails(product);
-        } else {
-            Toast.makeText(this, "Product details unavailable", Toast.LENGTH_SHORT).show();
-            finish();
-        }
-    }
-    private Product getProductFromIntent() {
-        Intent intent = getIntent();
-        if (intent != null && intent.hasExtra("product")) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                return intent.getParcelableExtra("product", Product.class);
-            } else {
-                return intent.getParcelableExtra("product");
-            }
-        }
-        return null;
-    }
-    private void displayProductDetails(Product product) {
-        tvProductName.setText(product.getProduct_name());
-        tvProductDesc.setText(product.getProduct_desc());
-        ivProductImage.setImageResource(product.getProduct_image());
-        tvProductDiscountPrice.setText("₹" + product.getDiscountPrice());
-        String originalPriceText = "M.R.P: ₹" + product.getOriginalPrice();
+        Intent intent=getIntent();
+        int productID=intent.getIntExtra("product_id",0);
+        String productName=intent.getStringExtra("product_name");
+        String productDesc=intent.getStringExtra("product_desc");
+        int productImage=intent.getIntExtra("product_image",R.drawable.app_drawer);
+        int productDiscountPrice=intent.getIntExtra("product_discount_price",0);
+        int productOriginalPrice=intent.getIntExtra("product_original_price",0);
+        tvProductName.setText(productName);
+        tvProductDesc.setText(productDesc);
+        ivProductImage.setImageResource(productImage);
+        tvProductDiscountPrice.setText("₹ " + productDiscountPrice);
+        String originalPriceText = "M.R.P: ₹" + productOriginalPrice;
         SpannableString spannable = new SpannableString(originalPriceText);
         spannable.setSpan(
                 new StrikethroughSpan(),
-                0,
+                8,
                 originalPriceText.length(),
                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
         );
         tvProductOriginalPrice.setText(spannable);
 
         btnAddToCart.setOnClickListener(v ->
-                Toast.makeText(ProductDetailActivity.this, product.getProduct_name() + " added to cart", Toast.LENGTH_SHORT).show()
+                Toast.makeText(ProductDetailActivity.this, productName + " added to cart", Toast.LENGTH_SHORT).show()
         );
 
         btnBuyNow.setOnClickListener(v ->
-                Toast.makeText(ProductDetailActivity.this, "Buying " + product.getProduct_name(), Toast.LENGTH_SHORT).show()
+                Toast.makeText(ProductDetailActivity.this, "Buying " + productName, Toast.LENGTH_SHORT).show()
         );
     }
+
+
 }
