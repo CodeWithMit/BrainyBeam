@@ -56,7 +56,6 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         holder.Product_desc.setText(currentProduct.getProduct_desc());
         holder.Product_Image.setImageResource(currentProduct.getProduct_image());
 
-// Apply SpannableString only on the original price
         String originalPriceText = "₹" + currentProduct.getOriginalPrice();
         SpannableString spannable = new SpannableString(originalPriceText);
         spannable.setSpan(
@@ -71,11 +70,6 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(context, ProductDetailActivity.class);
             intent.putExtra("product_id",currentProduct.getProduct_id());
-            intent.putExtra("product_name",currentProduct.getProduct_name());
-            intent.putExtra("product_desc",currentProduct.getProduct_desc());
-            intent.putExtra("product_image",currentProduct.getProduct_image());
-            intent.putExtra("product_original_price",currentProduct.getOriginalPrice());
-            intent.putExtra("product_discount_price",currentProduct.getDiscountPrice());
             context.startActivity(intent);
         });
 

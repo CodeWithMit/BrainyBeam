@@ -37,6 +37,10 @@ public class DashBoardPage extends AppCompatActivity {
             Intent intent = new Intent(DashBoardPage.this, ProfileActivity.class);
             startActivity(intent);
         });
+        btnWhishlist.setOnClickListener(v -> {
+            Intent intent = new Intent(DashBoardPage.this, WishlistActivity.class);
+            startActivity(intent);
+        });
 
         btnLogOut.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
                 .setTitle("Logout")
